@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="learn-intro">
+    <span class="eyebrow">INTERACTIVE CODE WALKTHROUGH</span>
+    <h2>Understand the Diary Project, one line at a time</h2>
+    <p>Select a file. Click any code line to see what it does. Use Next and Previous to move through the explanation.</p>
+</section>
+
+<div class="learn-layout">
+    <aside class="file-menu">
+        <h3>Project files</h3>
+        <button class="file-choice active" data-file="app">🐍 app.py</button>
+        <button class="file-choice" data-file="base">🧱 base.html</button>
+        <button class="file-choice" data-file="index">📚 index.html</button>
+        <button class="file-choice" data-file="add">✍️ add_event.html</button>
+        <button class="file-choice" data-file="view">🔎 view_event.html</button>
+        <button class="file-choice" data-file="edit">🛠️ edit_event.html</button>
+    </aside>
+
+    <section class="code-panel">
+        <div class="code-title">
+            <span id="file-title">app.py</span>
+            <span class="language-tag">PYTHON / HTML</span>
+        </div>
+        <pre id="code-display" class="code-display"></pre>
+        <div class="explain-card" id="explain-card">
+            <div class="explain-number" id="line-number">LINE 1</div>
+            <h3 id="explain-heading">Select a code line</h3>
+            <p id="explain-text">The explanation will appear here.</p>
+            <div class="explain-tip" id="explain-tip">💡 Learning tip: read the code first, then read its explanation.</div>
+        </div>
+        <div class="learn-controls">
+            <button class="button secondary" id="previous-line">← Previous</button>
+            <span id="progress-text">0 / 0</span>
+            <button class="button" id="next-line">Next →</button>
+        </div>
+    </section>
+</div>
+
+<script src="{{ url_for('static', filename='lessons.js') }}"></script>
+{% endblock %}

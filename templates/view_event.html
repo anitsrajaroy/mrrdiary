@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-card">
+    <span class="event-date">{{ event["event_date"] }}</span>
+    <h2>{{ event["title"] }}</h2>
+    <p class="event-description">{{ event["description"] or "No description added." }}</p>
+    <div class="form-actions">
+        <a class="button" href="{{ url_for('edit_event', event_id=event['id']) }}">Edit Event</a>
+        <a class="button secondary" href="{{ url_for('index') }}">Back to Diary</a>
+    </div>
+</div>
+{% endblock %}

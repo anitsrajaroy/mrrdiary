@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading">
+    <div>
+        <h2>Your Diary Entries</h2>
+        <p>All saved events appear here, newest date first.</p>
+    </div>
+    <a class="button" href="{{ url_for('add_event') }}">＋ Add an Event</a>
+</section>
+
+{% if events %}
+    <div class="event-grid">
+        Name : {{n1}}
+        {% for event in events %}
+        <article class="event-card">
+            <div class="event-date">{{ event["event_date"] }}</div>
+            <h3>{{ event["title"] }}</h3>
+            <p>{{ event["description"] or "No description added." }}</p>
+            <div class="actions">
+                <a href="{{ url_for('view_event', event_id=event['id']) }}">View</a>
+                <a href="{{ url_for('edit_event', event_id=event['id']) }}">Edit</a>
+                <form action="{{ url_for('delete_event', event_id=event['id']) }}"
+                      method="POST"
+                      onsubmit="return confirm('Delete this diary event?');">
+                    <button class="link-button danger" type="submit">Delete</button>
+                </form>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <div class="empty-icon">🗓️</div>
+        <h3>Your diary is waiting for its first event.</h3>
+        <p>Add a class, meeting, achievement, reminder, or personal memory.</p>
+        <a class="button" href="{{ url_for('add_event') }}">Add your first event</a>
+    </div>
+{% endif %}
+{% endblock %}

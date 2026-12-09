@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-card">
+    <h2>🛠️ Update Diary Event</h2>
+    <p class="muted">Change the details and save your update.</p>
+    <form method="POST">
+        <label for="event_date">Event date</label>
+        <input id="event_date" type="date" name="event_date"
+               value="{{ event['event_date'] }}" required>
+
+        <label for="title">Event title</label>
+        <input id="title" type="text" name="title"
+               value="{{ event['title'] }}" required>
+
+        <label for="description">Description / notes</label>
+        <textarea id="description" name="description" rows="6">{{ event['description'] }}</textarea>
+
+        <div class="form-actions">
+            <button class="button" type="submit">Update Event</button>
+            <a class="button secondary" href="{{ url_for('index') }}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

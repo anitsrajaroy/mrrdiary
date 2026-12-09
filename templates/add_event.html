@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-card">
+    <h2>✍️ Enter a Daily Event</h2>
+    <p class="muted">Write down what happened today.</p>
+    <form method="POST">
+        <label for="event_date">Event date</label>
+        <input id="event_date" type="date" name="event_date" value="{{ today }}" required>
+
+        <label for="title">Event title</label>
+        <input id="title" type="text" name="title" placeholder="Example: Department meeting" required>
+
+        <label for="description">Description / notes</label>
+        <textarea id="description" name="description" rows="6"
+                  placeholder="Write the details of the event..."></textarea>
+
+        <div class="form-actions">
+            <button class="button" type="submit">Save Event</button>
+            <a class="button secondary" href="{{ url_for('index') }}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
